@@ -16,20 +16,21 @@ Dictate to your agents instead of typing, annotate their answers, listen to repl
 
 ## At a glance
 
-Everything upstream T3 Code does, plus:
-
-| Feature                                       | What it does                                          | Where       |
-| --------------------------------------------- | ----------------------------------------------------- | ----------- |
-| [Swipe to dictate](#swipe-to-dictate)         | Swipe left to dictate, pull until it's green to send  | iPhone      |
-| [Enhanced annotations](#enhanced-annotations) | Pin comments to passages and send them with a reply   | Everywhere  |
-| [TTS responses](#tts-responses)               | Hear replies with ElevenLabs and custom rewrite guidance         | Everywhere  |
-| [Model controls](#model-controls)             | Favorites-first picker, one-glyph badges, cycle keys  | iPhone, Mac |
-| [Finding threads](#finding-threads)           | Group by status or project, open details from a title | iPhone      |
-| [Follow-along cards](#follow-along-cards) | Read named steps, status and results inline | Everywhere |
-| [Extra folders](#extra-folders)              | Find files from additional folders in composer search | Everywhere |
-| [Provider fixes](#server-and-providers)       | Codex tiers with managed sign-in, Opus at Extra High  | Server      |
-| [Discord investigations](#discord-investigations) | Ask about a project from a bound Discord channel | Mac host    |
-| [Desktop nightly builds](#how-builds-are-made) | Apple Silicon DMG and Linux x64 AppImage | Mac, Linux |
+| Feature                                           | What it does                                             | Where                    |
+| ------------------------------------------------- | -------------------------------------------------------- | ------------------------ |
+| [Swipe to dictate](#swipe-to-dictate)             | Swipe left to dictate, pull until it's green to send     | iPhone                   |
+| [Enhanced annotations](#enhanced-annotations)     | Pin comments to passages and send them with a reply      | Everywhere               |
+| [TTS responses](#tts-responses)                   | Hear replies with ElevenLabs and custom rewrite guidance | Everywhere               |
+| [Model controls](#model-controls)                 | Compact model badges, effort controls and cycle keys     | iPhone, Mac              |
+| [Finding threads](#finding-threads)               | Group by status or project, open details from a title    | iPhone                   |
+| [Follow-along cards](#follow-along-cards)         | Read named steps, status and results inline              | Everywhere               |
+| [Extra folders](#extra-folders)                   | Find files from additional folders in composer search    | Everywhere               |
+| [Provider fixes](#server-and-providers)           | Codex tiers with managed sign-in, Opus at Extra High     | Server                   |
+| [Saved roles](#saved-roles)                       | Save instructions and assign work from a message or note | Everywhere               |
+| [DeepCut](#deepcut)                               | Search selected sources and save replies                 | Mac or Linux host        |
+| [Discord investigations](#discord-investigations) | Ask about a project from a bound Discord channel         | Linux x64 host           |
+| [Standalone server](#standalone-server)           | Run the CLI and web client without the desktop app       | Apple Silicon, Linux x64 |
+| [Desktop nightly builds](#how-builds-are-made)    | Apple Silicon DMG and Linux x64 AppImage                 | Mac, Linux               |
 
 ## On iPhone
 
@@ -77,7 +78,7 @@ An agent using the follow-along format can put a named run, its steps, what it i
 
 ### Model controls
 
-The model sheet opens on your favorites, with provider, effort and speed controls pinned beneath the list; the yellow star shows everything else. In the composer, the model is a single badge: a sun for Sol, a moon for Luna, a music note for Opus, a closed book for Fable.
+Tap the model badge in the composer to choose a model and adjust the effort and speed options it supports.
 
 <p align="center">
   <img src=".github/readme/phone-model-picker.png" width="240" alt="The model sheet listing Codex and Claude models, with filter, permissions, effort, speed and favorites controls pinned beneath the list">
@@ -97,13 +98,27 @@ Group the thread list by status or by project. Fold the projects you're not work
 - The environment, project and grouping filters stay hidden until you pull down past the top.
 - On a hardware keyboard, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> and <kbd>]</kbd> switch sessions, and <kbd>Ctrl</kbd>+<kbd>Tab</kbd> returns to the last one.
 
+## Saved roles
+
+To investigate a failed test, open **Settings → Roles** and choose the machine running the project. Start from the **Hunter** template. Leave **Use parent model** on to follow the current conversation, or turn it off to choose the account, model and available effort and speed settings. Save the role.
+
+Select the error in a reply and add a note. Type `@hu`, choose **Hunter** from the menu and ask “What caused this failure?” Check the assignment in your draft, then send it. Hunter gets the passage and your note. You can open the report when the task finishes. Typing a name without selecting it leaves it as ordinary text.
+
+## DeepCut
+
+Install DeepCut separately on the Mac or Linux machine hosting your threads. Open **Settings → DeepCut** on desktop or web, select that machine and verify the installation. Choose which sources to share and use **Connect agents** if needed. New agent sessions can search those sources.
+
+**Share all sources with agents** includes future sources. Turning it off keeps current sources shared. To stop sharing a particular source, turn it off individually.
+
+To keep an answer, open it in the reader and choose **Save to DeepCut**. The host needs an active DeepCut connection and a single history source that indexes that thread. Open **Saved to DeepCut** to copy the bookmark handle or remove the bookmark.
+
 ## On Mac and the web
 
 Faster ways to answer an agent from the keyboard.
 
 ### Enhanced annotations
 
-Select text in a reply and press <kbd>R</kbd> to annotate it, or choose **Agree** or **Disagree** to add the quote with that comment already written. Nothing is sent until you send it.
+Select text in a reply and start typing to annotate it. **Agree** and **Disagree** add the quote with an editable comment. Review it in the draft before you send.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/desktop-annotate-toolbar-dark.png">
@@ -118,7 +133,7 @@ Select text in a reply and press <kbd>R</kbd> to annotate it, or choose **Agree*
 </p>
 
 - <kbd>Enter</kbd> saves a note; <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves it and sends the message. Drag the editor by its grab bar to move it out of the way.
-- Quotes stay highlighted: bright yellow in your draft, lighter once sent. Click one to read what you wrote.
+- Draft quotes have a solid gold underline. Sent quotes have a dotted blue underline. Click one to read what you wrote.
 - The thread details card lists your current drafts and, folded beneath them, everything already sent.
 - Rebind Annotate, Agree and Disagree in **Settings → Keybindings**.
 
@@ -132,18 +147,19 @@ This expands file search and mentions. Changed files, diffs and rewind still app
 
 | Keys                                                           | Does                   |
 | -------------------------------------------------------------- | ---------------------- |
-| <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>M</kbd>                                  | Next favorite model    |
-| <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>S</kbd>                                  | Next speed tier        |
+| <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>M</kbd>                  | Next favorite model    |
+| <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>S</kbd>                  | Next speed tier        |
 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>E</kbd>                  | Raise reasoning effort |
 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>P</kbd>                  | Pause or resume speech |
 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Stop speech            |
-| <kbd>R</kbd> with text selected                                | Annotate the selection |
 
-Off the Mac, read <kbd>Cmd</kbd> as <kbd>Ctrl</kbd>. Holding a combination doesn't repeat it. Change any of these in **Settings → Keybindings**.
+Off the Mac, read <kbd>Cmd</kbd> as <kbd>Ctrl</kbd>. Holding a combination doesn't repeat it. Change these shortcuts in **Settings → Keybindings**.
 
 ## Discord investigations
 
-Open **Settings → Discord** on the Mac, set up the bot, and use `/t3 bind` in Discord to choose a project. In **Bound channels**, enable **Member investigations** if anyone in the channel should be able to ask a question directly. Enable **Watcher investigations** if the bot should also start a supervised investigation when a conversation needs project data. Both settings start off. Shadow mode lets you review what the watcher would investigate.
+Discord runs on **Linux x64** in both the desktop app and the standalone server. Open **Settings → Discord** in the Linux app or the web client served by that machine. Set up the bot, then use `/t3 bind` in Discord to choose a project.
+
+Under **Bound channels**, turn on **Member investigations** to let channel members ask about the project. **Watcher investigations** lets the bot start a supervised investigation when a conversation needs project data. Both start off. Shadow mode lets you review what the watcher would investigate.
 
 ## Server and providers
 
@@ -152,7 +168,7 @@ Changes on the server, so every client gets them.
 - **Codex speed tiers with T3-managed ChatGPT sign-in.** The picker shows the tiers your account offers, such as Fast, and uses the chosen one for turns and text generation.
 - **Opus 5.5 starts at Extra High effort** unless you choose another level.
 - **Quotes survive a provider switch.** Quoted passages and their comments carry over in full when a thread changes provider.
-- **Remote servers stay on upstream.** The fork publishes no server builds, so remote and SSH servers update to the upstream nightly your Mac build is based on, and count as current there.
+- **Remote servers.** T9’s SSH launcher uses the fork on Apple Silicon Macs and Linux x64. Other supported platforms use the matching upstream nightly.
 
 ## Install and update
 
@@ -160,7 +176,7 @@ Changes on the server, so every client gets them.
 
 1. Download the newest **arm64 `.dmg`** from [Releases](https://github.com/jonpage0/t3code-releases/releases). Builds are for Apple Silicon, signed and notarized.
 2. Drag the app to Applications. It installs as **T3 Code (Nightly)**.
-3. Connect your providers as you would in T3 Code. Later builds arrive through the app's own update control, from the fork's release feed instead of official T3 releases. Its popover lists each release's fixes, not just its highlights.
+3. Connect your providers as you would in T3 Code. Use **Check for Updates** to download new builds from the fork. Wait for active tasks to finish before choosing **Restart**.
 
 A fork version is the upstream build number × 1000 + n, so `0.1.7-nightly.20261102.4080002` is the second fork build on upstream nightly 4080. Native passkeys are off in these builds; browser sign-in works.
 
@@ -168,19 +184,23 @@ A fork version is the upstream build number × 1000 + n, so `0.1.7-nightly.20261
 
 Download the **AppImage** from the Linux x64 link in the [release notes](https://github.com/jonpage0/t3code-releases/releases). Make the file executable with `chmod +x`, then open it. The desktop app uses the fork’s nightly update feed.
 
+### Standalone server
+
+In the [nightly release notes](https://github.com/jonpage0/t3code-releases/releases), find **Headless / SSH server**. Choose **macOS arm64** for an Apple Silicon Mac or **Linux x64** for a Linux machine with an x86-64 processor. Extract the archive and keep its files together. From the extracted folder, run `./t3 serve /path/to/project` with your project’s path. Leave the terminal open and use the pairing details it prints.
+
 ### iPhone
 
-The iPhone app is in a small, invited TestFlight beta and updates over the air between builds. There is no public iPhone download or App Store release yet.
+The iPhone app is available by invitation through TestFlight. Install new builds there for native changes. Compatible updates can arrive over the air between builds.
 
 - **Settings → About → Version** shows which update is running.
-- Pair it with the server in the Mac app above. Upstream servers also work, but without server-side fork features such as TTS responses.
+- Pair it with a T9 desktop app or standalone server. Update the host as well as the phone to use new features such as saved roles.
 
 ## How builds are made
 
-Releases are cut by hand when upstream publishes a new nightly. The nightly is merged into the fork, the fork's checks and its own tests run against it, the Mac app is signed and notarized, and the Linux x64 AppImage passes a desktop launch test. Both downloads are published here. A failed check stops the release before anything is published.
+Releases are cut by hand when upstream publishes a new nightly. The nightly is merged into the fork, the fork's checks and its own tests run against it, the Mac app is signed and notarized, and the Linux x64 AppImage passes a desktop launch test. Both desktop downloads and both CLI archives are published here. A failed check stops the release before anything is published.
 
 - Release notes keep upstream's highlights and fixes, and link back to this page.
-- This repository holds desktop installers for Mac and Linux x64, update metadata and checksums. The fork's source and the iPhone builds are maintained privately.
+- This repository holds desktop installers, CLI and server archives for Apple Silicon and Linux x64, update metadata and checksums. The fork's source and the iPhone builds are maintained privately.
 
 ## Credit and license
 
